@@ -1,0 +1,148 @@
+.todo-list {
+    width: 600px;
+    border-radius: 4px;
+    margin-top: 160px;
+    overflow: hidden;
+}
+
+.todo-list__content {
+    background-color: rgb(10, 10, 223);
+    text-align: center;
+    padding: 32px 40px;
+}
+
+.todo-list__title {
+    margin-bottom: 16px;
+}
+
+.input-card {
+    width: 100%;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.todo-list__input {
+    font-size: 16px;
+    width: 76%;
+    padding: 12px;
+    caret-color: rgb(82, 80, 80);
+}
+
+.todo-list__btn {
+    font-size: 16px;
+    background-color: rgb(179, 177, 177);
+    color: rgb(82, 80, 80);
+    width: 24%;
+    padding: 12px;
+    cursor: pointer;
+    transition: all 140ms ease-in;
+}
+
+.todo-list__btn:hover {
+    background-color: rgb(143, 142, 142);
+}
+
+.tasks {
+    width: 100%;
+}
+
+.tasks__item {
+    background-color: rgb(201, 197, 197);
+    border-bottom: 1px solid black;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    padding: 14px 10px 14px 40px;
+    user-select: none;
+    cursor: pointer;
+    transition: all 140ms ease-in;
+
+    .tasks__title {
+        color: rgb(82, 80, 80);
+    }
+
+    svg {
+        color: rgb(82, 80, 80);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 140ms ease-in;
+    }
+}
+
+.tasks__item:hover {
+    svg {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+.tasks__item svg:hover {
+    color: red;
+}
+
+.tasks__empty-note {
+    background-color: rgb(201, 197, 197);
+    color: rgb(82, 80, 80);
+    text-align: center;
+    padding: 10px;
+}
+
+.task-done {
+    background-color: #696767;
+
+    .tasks__title {
+        color: #fff;
+        text-decoration: line-through;
+    }
+
+    svg {
+        color: #fff;
+    }
+}
+
+.task-done::before {
+    content: "✔";
+    font-size: 24px;
+    position: absolute;
+    left: 12px;
+    top: 8px;
+    transition: all 140ms ease-in;
+}
+
+.tasks__item:not(.task-done):hover {
+    background-color: rgb(160, 158, 158);
+}
+
+.clear-all-btn {
+    font-size: 16px;
+    background-color: #e74c3c;
+    color: white;
+    display: block;
+    border: none;
+    border-radius: 4px;
+    padding: 10px 18px;
+    margin-left: auto;
+    cursor: pointer;
+    transition: all 140ms ease-in;
+}
+
+.clear-all-btn:hover {
+    background-color: #da210d;
+}
+
+@media screen and (max-width: 602px) {
+    .todo-list {
+        width: auto;
+    }
+
+    .tasks__item {
+        svg {
+            opacity: 1;
+            visibility: visible;
+        }
+    }
+}
