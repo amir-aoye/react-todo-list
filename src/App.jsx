@@ -1,16 +1,42 @@
 import { useCallback, useEffect, useState } from "react";
 import "./App.css";
 
-const ShowTasks = ({ tasks, changeIsDone, deleteTask }) => {
+const ShowTasks = ({
+  tasks,
+  changeIsDone,
+  decreaseCount,
+  increaseCount,
+  deleteTask,
+}) => {
   return (
     <>
-      {tasks.map(({ id, isDone, name }) => (
+      {tasks.map(({ id, isDone, name, count }) => (
         <li
           onClick={() => changeIsDone(id)}
           key={id}
           className={`tasks__item ${isDone ? "task-done" : ""}`}
         >
           <h4 className="tasks__title">{name}</h4>
+
+          <div className="tasks__counter">
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                decreaseCount(id);
+              }}
+            >
+              -
+            </button>
+            <span>{count < 1 ? deleteTask(id) : count}</span>
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                increaseCount(id);
+              }}
+            >
+              +
+            </button>
+          </div>
 
           <svg
             onClick={(e) => {
@@ -45,6 +71,7 @@ const App = () => {
         id: Date.now(),
         name: taskName,
         isDone: false,
+        count: 1,
       };
       setTasks((prevState) => [...prevState, newItem]);
       setTaskName("");
@@ -55,6 +82,22 @@ const App = () => {
     setTasks((prevState) =>
       prevState.map((task) =>
         task.id === id ? { ...task, isDone: !task.isDone } : task
+      )
+    );
+  }, []);
+
+  const decreaseCount = useCallback((id) => {
+    setTasks((prevState) =>
+      prevState.map((task) =>
+        task.id === id ? { ...task, count: task.count - 1 } : task
+      )
+    );
+  }, []);
+
+  const increaseCount = useCallback((id) => {
+    setTasks((prevState) =>
+      prevState.map((task) =>
+        task.id === id ? { ...task, count: task.count + 1 } : task
       )
     );
   }, []);
@@ -93,6 +136,8 @@ const App = () => {
           <ShowTasks
             tasks={tasks}
             changeIsDone={changeIsDone}
+            decreaseCount={decreaseCount}
+            increaseCount={increaseCount}
             deleteTask={deleteTask}
           />
         ) : (
